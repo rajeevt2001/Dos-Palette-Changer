@@ -6,12 +6,21 @@ DOS Palette Changer is an MS-DOS utility designed to replace the default 16-colo
 
 * **Direct Hardware Manipulation:** Writes directly to the VGA DAC registers (`0x3C8`/`0x3C9`) to rewrite the 16-color palette on the fly.
 * **Supports all Text Modes:** Flawlessly adapts its UI and custom mouse boundaries to standard text modes (40x25, 80x25) as well as ultra-dense VESA extended modes (up to 132x60).
+* **Custom Palette Editor (new in v1.1):** Make your own palette. All 16 colors are listed by name, each with red, green and blue boxes, and the screen changes as you type.
 * **Robust Mouse Engine:** Features a custom hardware/software mouse cursor. It also Safely detects if a mouse driver (like `CTMOUSE`) is present and fully supports keyboard-only navigation if it isn't.
 * **AUTOEXEC.BAT Integration:** Includes a silent command-line mode (`loadconf -s`) to instantly apply your favorite color scheme every time your PC boots up.
 
 Main Screen, running under DOSBox
 
 ![Main Screen, running under DOSBox](screenshots/1.png)
+
+Custom Palette Editor (v1.1)
+
+![Custom Palette Editor](screenshots/5.png)
+
+Main Screen in v1.1, with the new Custom row
+
+![Main Screen in v1.1](screenshots/6.png)
 
 Solarized-Dark Theme Applied
 
@@ -44,7 +53,33 @@ C:\> PAL.EXE loadconf -s
 C:\> PAL.EXE campbell -s
 ```
 
-## Known Issues (v1.0)
+**Apply your own custom palette from the command line (v1.1):**
+```bat
+C:\> PAL.EXE custom -s
+```
+
+### Making a custom palette
+
+Choose **g. Custom...** in the list (click it or press G). The first time, it starts from the theme you are using.
+
+| Key | What it does |
+| --- | --- |
+| 0-9 | Type a value, 0 to 255 |
+| + and - | Small step up or down |
+| Arrows, Tab, Shift+Tab | Move between the boxes |
+| U | Undo all changes since you opened the editor |
+| Esc | Save and go back |
+
+The mouse works too. The colors are saved in `palconf.txt`, so `loadconf` also restores a custom palette. PAL looks for `palconf.txt` in the current directory, so change to PAL's directory first, also in AUTOEXEC.BAT.
+
+VGA has 64 levels per color, so values closer than 4 can look the same.
+
+## What's new in v1.1
+
+* Custom palette editor, and the `custom` command line option
+* Fixed: function and arrow keys could pick a theme by accident (F7 applied Solarized Dark)
+
+## Known Issues
 
 **UI Flicker on slower systems** - Slight flicker in settings page and hiding of mouse cursor when using very slow CPUs like 8088
 
