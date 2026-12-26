@@ -70,7 +70,7 @@ Choose **g. Custom...** in the list (click it or press G). The first time, it st
 | U | Undo all changes since you opened the editor |
 | Esc | Save and go back |
 
-The mouse works too. The colors are saved in `palconf.txt`, so `loadconf` also restores a custom palette. PAL looks for `palconf.txt` in the current directory, so change to PAL's directory first, also in AUTOEXEC.BAT.
+The mouse works too. The colors are saved in `palconf.txt`, so `loadconf` also restores a custom palette.
 
 VGA has 64 levels per color, so values closer than 4 can look the same.
 
@@ -78,6 +78,7 @@ VGA has 64 levels per color, so values closer than 4 can look the same.
 
 * Custom palette editor, and the `custom` command line option
 * Fixed: function and arrow keys could pick a theme by accident (F7 applied Solarized Dark)
+* Fixed: `palconf.txt` is now kept next to PAL.EXE, so `loadconf` works from any directory, for example in AUTOEXEC.BAT. A v1.0 file in the current directory is still read if there is none next to PAL.EXE
 
 ## Known Issues
 
